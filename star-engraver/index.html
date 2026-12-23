@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Engraver</title>
+<meta name="description" content="Star Battle logic puzzle game set in an old star atlas. Play today's puzzle in the browser.">
+<meta name="theme-color" content="#F8F5EE">
+<meta property="og:title" content="Star Engraver">
+<meta property="og:description" content="Star Battle logic puzzle game set in an old star atlas. Play today's puzzle in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bramble-burrow.github.io/star-engraver/">
+<link rel="canonical" href="https://bramble-burrow.github.io/star-engraver/">
+<meta property="og:image" content="https://bramble-burrow.github.io/star-engraver/img/share.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/BodoniModa.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="js/hints.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header class="wide">
+  <canvas data-rule="head" aria-hidden="true"></canvas>
+  <h1 class="caps">Star Engraver</h1>
+  <canvas data-rule="star" aria-hidden="true"></canvas>
+  <p class="lead">Star Battle logic puzzle game set in an old star atlas</p>
+  <p class="start"><a class="button" data-box="2.4" href="#tonight">Play tonight’s plate</a> <span class="store" data-play>Coming to Google Play</span></p>
+</header>
+
+<main>
+<figure class="sky wide">
+  <canvas id="sky" role="img" aria-label="Tonight's sky at nine in the evening"></canvas>
+  <figcaption id="looking">The southern sky at nine tonight</figcaption>
+</figure>
+
+<section id="tonight" class="wide" aria-labelledby="tonight-title">
+  <div class="about">
+    <h2 id="tonight-title">Tonight’s plate <canvas data-phase role="img"></canvas></h2>
+    <p class="date"><span data-date></span></p>
+    <p class="seeing" data-seeing></p>
+    <canvas data-rule="thin" aria-hidden="true"></canvas>
+    <p>Engrave stars so that every row, column and region holds exactly one. No two stars may touch, corners included.</p>
+    <p>Tap to ink a cross where no star can go, and tap again to take it off. Two quick taps engrave a star. A star in the wrong place costs one of the three moons.</p>
+  </div>
+
+  <div class="work">
+    <div class="counts">
+      <div class="moons" data-moons role="img">Moons <canvas></canvas><canvas></canvas><canvas></canvas></div>
+      <div data-stars></div>
+    </div>
+    <div class="board" data-board tabindex="-1">
+      <canvas data-ground aria-hidden="true"></canvas>
+      <canvas data-marks aria-hidden="true"></canvas>
+      <div class="cells" data-cells role="grid" aria-label="Tonight's plate. Arrow keys move, Enter inks a cross, S engraves a star."></div>
+    </div>
+  </div>
+
+  <div class="desk">
+    <div class="message" aria-live="polite">
+      <div data-note>
+        <p class="small" data-note-head>From the observer’s notes</p>
+        <p data-note-text></p>
+      </div>
+      <div data-hint hidden>
+        <p data-hint-text></p>
+        <p class="choices">
+          <button type="button" class="button" data-box="2.4" data-show>Show me</button>
+          <button type="button" class="button" data-box="1.2" data-got>Got it</button>
+        </p>
+      </div>
+      <div data-won hidden>
+        <h3>Inked</h3>
+        <p><span data-won-text></span>. Next plate at midnight.</p>
+        <p class="choices"><button type="button" class="button" data-box="1.2" data-tune>Play its tune</button></p>
+      </div>
+      <div data-lost hidden>
+        <h3>The plate is spoiled</h3>
+        <p>Three stars in the wrong places. Scrape the plate smooth and start again.</p>
+        <p class="choices"><button type="button" class="button" data-box="2.4" data-again>Try again</button></p>
+      </div>
+    </div>
+    <div class="controls" data-controls>
+      <button type="button" data-ask><span data-ask-label>Hint</span></button>
+      <button type="button" data-undo>Undo</button>
+      <button type="button" data-scrape>Scrape off crosses</button>
+      <button type="button" data-over>Start over</button>
+    </div>
+    <button type="button" class="quiet" data-sound>Sound is on</button>
+  </div>
+  <p class="trouble">Tonight’s plate didn’t load. Check your connection and refresh the page.</p>
+  <noscript><p class="trouble shown">Turn on JavaScript to play.</p></noscript>
+</section>
+
+<section class="pages" aria-labelledby="pages-title">
+  <div class="wide">
+    <h2 id="pages-title">Finished constellations</h2>
+    <p class="intro">Solving puzzles in the game fills in the atlas, and finished constellations show up as real engravings from the 1800s.</p>
+  </div>
+  <ul class="shelf wide" tabindex="0" aria-label="Finished constellations">
+    <li class="keepsake" data-box="1.6"><canvas class="figure" role="img"></canvas><p class="name"></p><p class="meaning"></p><canvas data-rule="thin" aria-hidden="true"></canvas><p class="caps foot" aria-hidden="true">Star Engraver</p></li>
+    <li class="keepsake" data-box="1.6"><canvas class="figure" role="img"></canvas><p class="name"></p><p class="meaning"></p><canvas data-rule="thin" aria-hidden="true"></canvas><p class="caps foot" aria-hidden="true">Star Engraver</p></li>
+    <li class="keepsake" data-box="1.6"><canvas class="figure" role="img"></canvas><p class="name"></p><p class="meaning"></p><canvas data-rule="thin" aria-hidden="true"></canvas><p class="caps foot" aria-hidden="true">Star Engraver</p></li>
+    <li class="keepsake" data-box="1.6"><canvas class="figure" role="img"></canvas><p class="name"></p><p class="meaning"></p><canvas data-rule="thin" aria-hidden="true"></canvas><p class="caps foot" aria-hidden="true">Star Engraver</p></li>
+  </ul>
+</section>
+
+<section class="contents wide" aria-labelledby="contents-title">
+  <div>
+    <h2 id="contents-title">In the game</h2>
+    <dl>
+      <div><dt>Plates (easy to hard)</dt><dd>1,500</dd></div>
+      <div><dt>New plate</dt><dd>every day</dd></div>
+      <div><dt>Constellations to finish</dt><dd>88</dd></div>
+      <div><dt>Nebulae, galaxies and star clusters</dt><dd>110</dd></div>
+      <div><dt>A tune for every finished plate</dt><dd>upright piano</dd></div>
+      <div><dt>Music</dt><dd>flute and guitar</dd></div>
+      <div><dt>The home screen</dt><dd>tonight’s real sky</dd></div>
+      <div><dt>Late at night</dt><dd>lamplight on the page</dd></div>
+      <div><dt>Ads</dt><dd>none</dd></div>
+    </dl>
+    <p>30 plates and the daily plate are free. One purchase unlocks everything else. No subscriptions.</p>
+    <p class="store big"><span data-play>Coming to Google Play</span> <a href="https://www.youtube.com/watch?v=-LfWlhXzOm8">Watch the trailer</a></p>
+  </div>
+  <div class="screens">
+    <img src="img/screen-home.webp" width="600" height="1043" loading="lazy" alt="Home screen with tonight's sky and a list of plates">
+    <img src="img/screen-plate.webp" width="600" height="1043" loading="lazy" alt="A finished plate, with Orion completed in the atlas">
+  </div>
+</section>
+</main>
+
+<footer class="wide">
+  <canvas data-rule="star" aria-hidden="true"></canvas>
+  <p>Published by <a href="https://bramble-burrow.github.io/">Bramble Burrow</a></p>
+  <nav aria-label="More about the game">
+    <a href="https://bramble-burrow.github.io/star-engraver/privacy/">Privacy policy</a>
+    <a href="https://bramble-burrow.github.io/star-engraver/terms/">Terms of use</a>
+    <a href="credits.html">Credits</a>
+    <a href="mailto:hi.brambleburrow@gmail.com">hi.brambleburrow@gmail.com</a>
+  </nav>
+</footer>
+<script>document.documentElement.classList.add('js');</script>
+</body>
+</html>
