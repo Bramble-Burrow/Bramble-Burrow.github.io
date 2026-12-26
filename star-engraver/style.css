@@ -217,6 +217,8 @@ footer nav a { padding-block: 9px; overflow-wrap: anywhere; }
 .masthead { --size: clamp(24px, 6vw, 46px); }
 .masthead a { text-decoration: none; }
 .sheet { max-width: 680px; padding-block: clamp(28px, 5vw, 48px) 36px; }
+.back { margin-bottom: .5em; }
+.back a { display: inline-block; padding-block: 8px; font-style: italic; }
 .sheet h1 { font: italic 40px/1.1 "Fell Great Primer", "Iowan Old Style", Georgia, serif; margin: 0 0 .4em; text-wrap: balance; }
 .sheet h2 { font-size: 28px; margin: 1.2em 0 .35em; }
 .sheet a { overflow-wrap: anywhere; }
