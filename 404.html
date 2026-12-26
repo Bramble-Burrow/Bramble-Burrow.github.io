@@ -3,13 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found · Bramble Burrow</title>
+<title>Page not found, Bramble Burrow</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#CFE2D6">
+<link rel="icon" href="/img/icon-96.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/delius-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-<main>
-<h1>Nothing here</h1>
-<p>This page doesn't exist. <a href="/">Back to Bramble Burrow</a></p>
+<body class="scene">
+<header>
+  <div class="name">
+    <p class="as-name">Bramble Burrow</p>
+  </div>
+  <picture>
+    <source media="(max-width: 42.5em)" srcset="/img/ground-tall-900.webp 900w, /img/ground-tall-1350.webp 1350w" sizes="100vw" width="900" height="1080">
+    <img class="ground" src="/img/ground-wide-2400.webp" srcset="/img/ground-wide-2400.webp 2400w, /img/ground-wide-3600.webp 3600w" sizes="(min-width: 150em) 100vw, (min-width: 73.75em) 2400px, 204vw" width="2400" height="930" alt="A hedgehog in the grass, reaching up to a blackberry on a bramble">
+  </picture>
+</header>
+<main class="room">
+  <picture>
+    <source media="(max-width: 42.5em)" srcset="/img/walls-tall-900.webp 900w, /img/walls-tall-1350.webp 1350w" sizes="100vw" width="900" height="620">
+    <img class="walls" src="/img/walls-wide-2400.webp" srcset="/img/walls-wide-2400.webp 2400w, /img/walls-wide-3600.webp 3600w" sizes="(min-width: 150em) 100vw, (min-width: 73.75em) 2400px, 204vw" width="2400" height="250" alt="">
+  </picture>
+  <div class="inside empty">
+    <h1>Nothing here</h1>
+    <p>This page doesn’t exist.</p>
+    <p><a class="button" href="/">Go to the home page</a></p>
+  </div>
 </main>
+<picture>
+    <source media="(max-width: 42.5em)" srcset="/img/floor-tall-900.webp 900w, /img/floor-tall-1350.webp 1350w" sizes="100vw" width="900" height="400">
+    <img class="floor" src="/img/floor-wide-2400.webp" srcset="/img/floor-wide-2400.webp 2400w, /img/floor-wide-3600.webp 3600w" sizes="(min-width: 150em) 100vw, (min-width: 73.75em) 2400px, 204vw" width="2400" height="320" alt="">
+  </picture>
 </body>
 </html>
