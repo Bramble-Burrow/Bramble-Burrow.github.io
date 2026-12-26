@@ -1,5 +1,4 @@
-/* Bramble Burrow. Home and "not found" pages are one painting (body.scene);
-   the privacy policy and terms use the plain page. */
+/* Bramble Burrow: the home page and the "not found" page, each one painting. */
 
 @font-face { font-family: Delius; src: url(/fonts/delius-latin-400-normal.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Alegreya Sans"; src: url(/fonts/alegreya-sans-latin-400-normal.woff2) format("woff2"); font-display: swap; }
@@ -8,7 +7,6 @@
 :root {
   color-scheme: light;
   --sky: #CFE2D6;
-  --paper: #FBF2E3;
   --earth: #4A3540;
   --hollow: #FAEBD3;
   --ink: #3A2A35;
@@ -19,7 +17,6 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--paper);
   color: var(--ink);
   font: 1.25rem/1.5 "Alegreya Sans", "Trebuchet MS", sans-serif;
 }
@@ -28,13 +25,6 @@ p { margin: 0 0 1rem; }
 a { color: var(--berry); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 a:focus-visible { outline: 3px solid var(--berry); outline-offset: 3px; border-radius: 3px; }
-
-/* Plain pages */
-body:not(.scene) { background: var(--paper) url(/img/sprig.webp) no-repeat top right / clamp(12rem, 34vw, 30rem) auto; }
-body:not(.scene) main { max-width: 41rem; margin: 0 auto; padding: clamp(6rem, 15vw, 9rem) 1.25rem 4rem; }
-body:not(.scene) h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); margin: 0 0 0.4rem; }
-body:not(.scene) h2 { font-size: 1.4rem; margin: 2.2rem 0 0.4rem; }
-.small, .back { font-size: 1.1rem; }
 
 /* The painting. --u is one unit of it: 2400 across when wide, 900 on phones.
    Ground and floor keep their shape; the walls between them stretch with the text. */
