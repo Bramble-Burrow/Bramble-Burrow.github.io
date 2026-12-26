@@ -146,14 +146,17 @@ export class Plate {
     this.change([i], this.marks[i] === EMPTY ? CROSS : EMPTY);
   }
 
-  /** Sets every cell of `cells` to a cross or to empty, as one move. */
-  change(cells, to, { keep = false } = {}) {
+  /**
+   * Sets every cell of `cells` to a cross or to empty, as one move. Undo goes
+   * back to `was`, the marks before the move began.
+   */
+  change(cells, to, was = [...this.marks]) {
     const free = cells.filter((i) =>
       this.marks[i] !== STAR && !this.mistakes.has(i) && this.marks[i] !== to);
     this.hint = null;
     this.wrong = false;
     if (free.length) {
-      if (!keep) this.before = [...this.marks];
+      this.before = was;
       for (const i of free) {
         this.marks[i] = to;
         if (to === CROSS) this.animate(this.appear, i, 190);
@@ -280,10 +283,18 @@ export class Plate {
     this.side = side;
     drawPlate(this.$('ground'), this.regions, this.n, side);
     this.ctx = fit(this.$('marks'), side, side);
-    this.paint();
+    this.draw();
   }
 
+  /** Draws the marks at the next frame, once however many marks are moving. */
   paint() {
+    this.painting ??= requestAnimationFrame(() => {
+      this.painting = null;
+      this.draw();
+    });
+  }
+
+  draw() {
     if (!this.ctx) return;
     drawMarks(this.ctx, this.n, this.side, {
       marks: this.marks,
@@ -325,6 +336,7 @@ export class Plate {
     }
     const used = this.hintsUsed ? `, ${count(this.hintsUsed, 'hint', 'hints')}` : '';
     this.$('won-text').textContent = `${count(moons, 'moon', 'moons')} left${used}`;
+    this.$('won-next').textContent = this.late ? 'Refresh for the next plate.' : 'Next plate at midnight.';
 
     this.$('controls').hidden = status !== 'playing';
     this.$('ask').disabled = left <= 0 || !!this.hint;
@@ -421,14 +433,16 @@ export class Plate {
         drag.moved = true;
         drag.cell = cell;
         this.last = null;
-        if (first) this.before = [...this.marks];
-        this.change(first ? [drag.start, cell] : [cell], drag.to, { keep: true });
+        if (first) drag.was = [...this.marks];
+        this.change(first ? [drag.start, cell] : [cell], drag.to, drag.was);
       }
       drag.x = e.clientX;
       drag.y = e.clientY;
     });
 
     board.addEventListener('pointerup', (e) => {
+      // Phones let sound start when a finger lifts, not when it lands.
+      sound.wake();
       this.touchedAt = performance.now();
       if (!drag || drag.id !== e.pointerId) return;
       const { moved, done, start } = drag;
@@ -450,6 +464,11 @@ export class Plate {
       const i = this.cells.indexOf(e.target);
       if (i < 0 || e.ctrlKey || e.metaKey || e.altKey) return;
       const { n } = this;
+      if (e.repeat && (e.key === 'Enter' || e.key === ' ')) {
+        // A held key would count as quick taps and engrave a star.
+        e.preventDefault();
+        return;
+      }
       if (e.key.toLowerCase() === 's') {
         sound.wake();
         this.engrave(i);
@@ -498,7 +517,10 @@ export class Plate {
     on('tune', () => sound.playTune(this.order.map((i) => Math.floor(i / this.n))));
 
     const toggle = this.$('sound');
-    const label = () => { toggle.textContent = sound.soundOn() ? 'Sound is on' : 'Sound is off'; };
+    const label = () => {
+      toggle.textContent = sound.soundOn() ? 'Sound is on' : 'Sound is off';
+      this.$('tune').hidden = !sound.soundOn();
+    };
     toggle.addEventListener('click', () => {
       sound.setSound(!sound.soundOn());
       sound.wake();

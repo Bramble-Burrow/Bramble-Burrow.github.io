@@ -1,5 +1,6 @@
 import { INK, INK_SOFT, PAPER, box, fade, fit, line, star } from './ink.js';
 import { drawPhase, drawSky, engravingOf, isSouthern, moonAge, moonNote, tintOf } from './sky.js';
+import { nightfall } from './nightfall.js';
 import { Plate, dayKey, dayLabel } from './plate.js';
 
 // The game's page on Google Play. Fill this in on release day and every
@@ -63,13 +64,6 @@ if (PLAY_URL) {
   }
 }
 
-// From ten at night until five the desk lamp warms the page.
-const lamp = () => {
-  const hour = new Date().getHours();
-  document.documentElement.classList.toggle('lamplight', hour >= 22 || hour < 5);
-};
-lamp();
-
 /** A finished constellation's page, as the game keeps it. */
 async function drawKeepsake(canvas, figure) {
   const side = canvas.clientWidth;
@@ -99,7 +93,6 @@ async function drawKeepsake(canvas, figure) {
     star(ctx, ...at(s), Math.max(2.5, r * size), INK, { seed: i * 7 + 1, weight: 1.3, paper: PAPER });
   });
   box(ctx, 1, 1, side - 2, height - 2, INK, 1.2, 9);
-  canvas.setAttribute('aria-label', `${figure.name}, ${figure.meaning}, engraved and colored`);
 }
 
 const load = async (file) => {
@@ -108,10 +101,18 @@ const load = async (file) => {
   return response.json();
 };
 
+// From sunset until sunrise the desk lamp warms the page.
+async function lightLamp() {
+  const isNight = nightfall(await load('places').catch(() => ({})));
+  const look = () => document.documentElement.classList.toggle('lamplight', isNight(new Date()));
+  look();
+  setInterval(look, 60000);
+  document.addEventListener('visibilitychange', look);
+}
+
 async function openPlate() {
   const root = document.querySelector('#tonight');
   const plates = await load('plates');
-  let plate;
   const open = () => {
     const today = new Date();
     const age = moonAge(today);
@@ -123,15 +124,20 @@ async function openPlate() {
     drawPhase(fit(phase, 26, 26), 13, 13, 26, age);
     return new Plate(root, plates, today);
   };
-  plate = open();
+  const plate = open();
   root.classList.add('ready');
-  // A page left open past midnight gets the new plate, unless one is under way.
+  // A page left open past midnight gets the new plate, unless one is under
+  // way. One finished late stays up until the player leaves or refreshes.
+  const turn = () => {
+    if (plate.day === dayKey(new Date())) return;
+    if (plate.status === 'playing' && !plate.untouched) plate.late = true;
+    else if (!plate.late) location.reload();
+  };
+  setInterval(turn, 30000);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) return;
-    lamp();
-    if (plate.day === dayKey(new Date())) return;
-    if (plate.status === 'playing' && !plate.untouched) return;
-    location.reload();
+    plate.late = false;
+    turn();
   });
 }
 
@@ -191,6 +197,8 @@ async function openSky() {
   pages.forEach((page, i) => {
     page.querySelector('.name').textContent = shown[i].name;
     page.querySelector('.meaning').textContent = shown[i].meaning;
+    page.querySelector('canvas.figure').setAttribute('aria-label',
+      `${shown[i].name}, ${shown[i].meaning}, engraved and colored`);
     seen.observe(page);
   });
 }
@@ -198,6 +206,7 @@ async function openSky() {
 openPlate().catch(() => {
   document.querySelector('#tonight').classList.add('failed');
 });
+lightLamp();
 openSky().catch(() => {
-  document.querySelector('.sky').hidden = true;
+  for (const part of all('.sky, .pages')) part.hidden = true;
 });

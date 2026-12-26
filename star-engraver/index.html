@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Star Engraver</title>
+<title>Star Engraver, a Star Battle logic puzzle game</title>
 <meta name="description" content="Star Battle logic puzzle game set in an old star atlas. Play today's puzzle in the browser.">
 <meta name="theme-color" content="#F8F5EE">
 <meta property="og:title" content="Star Engraver">
@@ -12,9 +12,15 @@
 <meta property="og:url" content="https://bramble-burrow.github.io/star-engraver/">
 <link rel="canonical" href="https://bramble-burrow.github.io/star-engraver/">
 <meta property="og:image" content="https://bramble-burrow.github.io/star-engraver/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Star Engraver, with the winter sky engraved and colored">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/BodoniModa.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
 <script src="js/hints.js" defer></script>
 <script type="module" src="js/main.js"></script>
 </head>
@@ -70,7 +76,7 @@
       </div>
       <div data-won hidden>
         <h3>Inked</h3>
-        <p><span data-won-text></span>. Next plate at midnight.</p>
+        <p><span data-won-text></span>. <span data-won-next></span></p>
         <p class="choices"><button type="button" class="button" data-box="1.2" data-tune>Play its tune</button></p>
       </div>
       <div data-lost hidden>
@@ -115,7 +121,8 @@
       <div><dt>A tune for every finished plate</dt><dd>upright piano</dd></div>
       <div><dt>Music</dt><dd>flute and guitar</dd></div>
       <div><dt>The home screen</dt><dd>tonight’s real sky</dd></div>
-      <div><dt>Late at night</dt><dd>lamplight on the page</dd></div>
+      <div><dt>After sunset</dt><dd>lamplight on the page</dd></div>
+      <div><dt>Dark mode</dt><dd>copper on black</dd></div>
       <div><dt>Ads</dt><dd>none</dd></div>
     </dl>
     <p>30 plates and the daily plate are free. One purchase unlocks everything else. No subscriptions.</p>
@@ -138,6 +145,5 @@
     <a href="mailto:hi.brambleburrow@gmail.com">hi.brambleburrow@gmail.com</a>
   </nav>
 </footer>
-<script>document.documentElement.classList.add('js');</script>
 </body>
 </html>

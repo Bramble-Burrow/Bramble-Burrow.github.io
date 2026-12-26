@@ -4,7 +4,7 @@
 // are inked, washed in their own colors, and printed with their engravings.
 
 import {
-  PAPER, INK, INK_SOFT, TINTS, fade, noise, fit, line, stroke, hatch, star, still,
+  PAPER, INK, INK_SOFT, TINTS, fade, mist, noise, fit, line, stroke, hatch, star, still,
 } from './ink.js';
 
 const RAD = Math.PI / 180;
@@ -55,11 +55,15 @@ function softened(image) {
   const canvas = document.createElement('canvas');
   const size = canvas.width = canvas.height = image.width;
   const ctx = canvas.getContext('2d');
-  ctx.filter = `blur(${size * 0.035}px)`;
-  ctx.beginPath();
-  ctx.roundRect(size * 0.09, size * 0.09, size * 0.82, size * 0.82, size * 0.2);
-  ctx.fill();
-  ctx.filter = 'none';
+  // A thick stroke with round corners fills the square out to a soft edge.
+  const [from, to] = [size * 0.29, size * 0.71];
+  const shape = new Path2D(`M${from} ${from}H${to}V${to}H${from}Z`);
+  mist(ctx, '#000', size * 0.035, (c) => {
+    c.lineJoin = 'round';
+    c.lineWidth = size * 0.4;
+    c.stroke(shape);
+    c.fill(shape);
+  });
   ctx.globalCompositeOperation = 'source-in';
   ctx.drawImage(image, 0, 0, size, size);
   return canvas;
@@ -335,19 +339,16 @@ export function drawSky(canvas, figures, { date, southern, animate }) {
   // Each figure's wash.
   const r = Math.min(8.5, Math.max(4.5, panel.k * RAD * 1.7));
   for (const { figure, points } of inked) {
-    b.save();
-    b.globalAlpha = 0.5;
-    b.filter = `blur(${r * 1.5}px)`;
-    b.strokeStyle = b.fillStyle = tintOf(figure);
-    b.lineWidth = r * 4.4;
-    b.lineCap = 'round';
-    b.beginPath();
-    for (const [i, j] of figure.lines) {
-      b.moveTo(...points[i]);
-      b.lineTo(...points[j]);
-    }
-    b.stroke();
-    b.restore();
+    mist(b, fade(tintOf(figure), 0.5), r * 0.9, (c) => {
+      c.lineWidth = r * 3.7;
+      c.lineCap = c.lineJoin = 'round';
+      c.beginPath();
+      for (const [i, j] of figure.lines) {
+        c.moveTo(...points[i]);
+        c.lineTo(...points[j]);
+      }
+      c.stroke();
+    });
   }
   b.restore();
 
