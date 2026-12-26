@@ -66,7 +66,7 @@ canvas[data-rule="thin"] { height: 4px; }
   background-clip: text;
   -webkit-text-stroke: var(--outline) var(--ink);
 }
-h1.caps {
+h1.caps, .masthead {
   --size: clamp(27px, 7.9vw, 92px);
   --line: max(2.6px, var(--size) / 15);
   --outline: max(.8px, var(--size) / 60);
@@ -210,9 +210,13 @@ footer p { margin: 14px 0 6px; }
 footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; }
 footer nav a { padding-block: 9px; overflow-wrap: anywhere; }
 
-/* Credits. */
-.sheet { max-width: 680px; padding-block: 40px 64px; }
-.sheet canvas[data-rule] { margin: 12px 0 22px; }
+/* Credits, the privacy policy and the terms. */
+.masthead { --size: clamp(24px, 6vw, 46px); }
+.masthead a { text-decoration: none; }
+.sheet { max-width: 680px; padding-block: clamp(28px, 5vw, 48px) 36px; }
+.sheet h1 { font: italic 40px/1.1 "Fell Great Primer", "Iowan Old Style", Georgia, serif; margin: 0 0 .4em; text-wrap: balance; }
+.sheet h2 { font-size: 28px; margin: 1.2em 0 .35em; }
+.sheet a { overflow-wrap: anywhere; }
 .sheet details { border-top: 1px solid rgb(94 82 71 / .4); padding: 10px 0; }
 .sheet summary { cursor: pointer; font-style: italic; padding-block: 6px; }
 .sheet pre { font: 16px/1.4 "Fell", Georgia, serif; white-space: pre-wrap; overflow-wrap: anywhere; }
