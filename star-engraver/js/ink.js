@@ -64,6 +64,24 @@ export function fit(canvas, width, height) {
   return ctx;
 }
 
+/**
+ * Whatever `draw` puts down, laid on in `color` with its edges blurred by
+ * `soft` CSS pixels. It is drawn as the shadow of a shape off the canvas,
+ * because Safari has no canvas blur of its own.
+ */
+export function mist(ctx, color, soft, draw) {
+  const scale = ctx.getTransform().a;
+  const away = ctx.canvas.width * 2;
+  ctx.save();
+  ctx.shadowColor = color;
+  ctx.shadowBlur = soft * scale * 2;
+  ctx.shadowOffsetX = away;
+  ctx.translate(-away / scale, 0);
+  ctx.strokeStyle = ctx.fillStyle = '#000';
+  draw(ctx);
+  ctx.restore();
+}
+
 /** An engraved stroke through `points` ([x, y] pairs). */
 export function stroke(ctx, points, color, options = {}) {
   const { width = 1, wobble = 0.35, taper = false, seed = 1, step = 1.5, round = true } = options;

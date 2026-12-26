@@ -10,6 +10,8 @@
   --ink: #2B2420;
   --soft: #5E5247;
   --edge: clamp(16px, 4vw, 48px);
+  /* The plate and its counts always fit on the screen. */
+  --plate: clamp(272px, 100svh - 52px, 600px);
 }
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
@@ -22,7 +24,7 @@ body {
   font: 19px/1.42 "Fell", "Iowan Old Style", Georgia, serif;
   overflow-x: clip;
 }
-/* The desk lamp, after ten at night. It warms the paper, never the ink. */
+/* The desk lamp, from sunset to sunrise. It warms the paper, never the ink. */
 .lamplight body::before {
   content: "";
   position: fixed;
@@ -121,7 +123,7 @@ header { text-align: center; padding-top: clamp(16px, 2.6vw, 30px); }
 /* Tonight's plate. */
 #tonight {
   display: grid;
-  grid-template: "work about" auto "work desk" 1fr / minmax(0, 600px) minmax(0, 1fr);
+  grid-template: "work about" auto "work desk" 1fr / minmax(0, var(--plate)) minmax(0, 1fr);
   column-gap: clamp(32px, 5vw, 76px);
   padding-block: clamp(56px, 8vw, 104px);
 }
@@ -164,6 +166,7 @@ header { text-align: center; padding-top: clamp(16px, 2.6vw, 30px); }
 .controls button:disabled { color: var(--soft); opacity: .62; text-decoration: none; cursor: default; }
 .quiet { margin-left: -4px; color: var(--soft); }
 .trouble { display: none; }
+html:not(.js) :is(.sky, .work, .desk, .pages) { display: none; }
 .trouble.shown, .failed .trouble { display: block; }
 .failed .work, .failed .desk { display: none; }
 
@@ -196,6 +199,7 @@ dl div { display: flex; align-items: baseline; gap: 8px; padding-block: 5px; }
 dt { flex: 0 1 auto; }
 dl div::before { content: ""; order: 1; flex: 1 1 24px; min-width: 24px; border-bottom: 2px dotted var(--soft); transform: translateY(-4px); }
 dd { order: 2; margin: 0; font-style: italic; text-align: right; flex: 0 1 auto; }
+.big a { padding-block: 9px; margin-block: -9px; }
 .big { font-size: 21px; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 6px 26px; }
 .screens { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .screens img { display: block; width: 100%; height: auto; }
@@ -230,8 +234,14 @@ footer nav a { padding-block: 9px; overflow-wrap: anywhere; }
 }
 @media (max-width: 820px) {
   #tonight { grid-template: "about" "work" "desk" / minmax(0, 1fr); }
-  .work { width: min(100%, 600px); margin: 10px auto 0; }
+  .work { width: min(100%, var(--plate)); margin: 10px auto 0; }
   .desk { width: min(100%, 600px); margin-inline: auto; }
+}
+/* A phone on its side: the plate with its hints and buttons beside it. */
+@media (min-width: 540px) and (max-height: 560px) {
+  #tonight { grid-template: "about about" "work desk" / var(--plate) minmax(0, 1fr); column-gap: 28px; }
+  .work { width: 100%; margin: 10px 0 0; }
+  .desk { width: 100%; }
 }
 @media (max-width: 600px) {
   body { font-size: 18px; }

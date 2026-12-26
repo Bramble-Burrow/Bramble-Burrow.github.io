@@ -33,7 +33,7 @@ export function wake() {
   const Context = window.AudioContext ?? window.webkitAudioContext;
   if (!Context) return Promise.resolve();
   context ??= new Context();
-  if (context.state === 'suspended') context.resume().catch(() => {});
+  if (context.state !== 'running') context.resume().catch(() => {});
   loading ??= Promise.all(NAMES.map(async (name) => {
     try {
       const file = await fetch(`sounds/${name}.mp3`);
@@ -75,7 +75,9 @@ function hush() {
 /** Plays a finished plate's tune: its stars' notes in order, then the chord. */
 export async function playTune(rows) {
   hush();
+  const mine = replay;
   await wake();
+  if (replay !== mine) return; // Another tune began, or the sound went off.
   replay = rows.map((row, i) => play(`row_${row}`, i * 0.36));
   replay.push(play('complete', rows.length * 0.36 + 0.2));
 }
