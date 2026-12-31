@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cat’s Quarter, a focus timer with a cat in it</title>
+<meta name="description" content="A focus timer with a cat in it. You get things done, and Marmalade supervises. Coming to Google Play.">
+<link rel="canonical" href="https://bramble-burrow.github.io/cats-quarter/">
+<meta property="og:title" content="Cat’s Quarter, a focus timer with a cat in it">
+<meta property="og:description" content="A focus timer with a cat in it. You get things done, and Marmalade supervises. Coming to Google Play.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bramble-burrow.github.io/cats-quarter/">
+<meta property="og:image" content="https://bramble-burrow.github.io/cats-quarter/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marmalade the cat in a basket on a braided rug, under a window, beside the name Cat’s Quarter">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon-96.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/baloo-2-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/baloo-2-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#F3E2C7">
+<script>
+  // Before anything is drawn: is it dark out, and which season is it?
+  {
+    const now = new Date(), h = now.getHours(), root = document.documentElement;
+    if (h >= 19 || h < 7) root.classList.add('night');
+    root.dataset.season = ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'][now.getMonth()];
+  }
+</script>
+</head>
+<body>
+<header class="cottage">
+  <div class="name">
+    <h1>Cat’s<br> Quarter</h1>
+    <p>A focus timer with a cat in it. <br>You get things done, and Marmalade supervises.</p>
+    <p class="soon">Coming to Google Play</p>
+  </div>
+  <div class="stage">
+    <img class="room" width="2550" height="1301" alt="A cottage room with a brick fireplace, a window, and Marmalade, an orange cat, sitting on a checked rug">
+    <script>
+      {
+        const root = document.documentElement;
+        document.querySelector('.room').src = `img/cottage/${root.dataset.season}-${root.classList.contains('night') ? 'night' : 'day'}.webp`;
+      }
+    </script>
+    <noscript><img class="room" src="img/cottage/winter-day.webp" alt=""></noscript>
+    <img class="blink" alt="">
+    <button class="cat" type="button" aria-label="Pet Marmalade"></button>
+    <p class="says" role="status"></p>
+  </div>
+</header>
+
+<main>
+<div class="under" hidden>
+  <button class="wood" type="button" data-lights>Turn Off the Lights</button>
+  <p>Marmalade likes to be petted, up to a point.</p>
+</div>
+
+<section aria-labelledby="round">
+  <h2 id="round">How a Round Works</h2>
+  <p class="lead">Press “Focus” and get to work. The clock on the wall does the counting. It stops after four rounds, because even cats have to eat dinner.</p>
+  <ol class="round">
+    <li><div class="pose"><img src="img/cats/shadow-awake.webp" alt="" style="left:-5.0px;bottom:-4.1px;width:156.9px;height:32.2px"><img src="img/cats/marmalade-awake.webp" alt="" style="left:0.0px;bottom:5.5px;width:151.0px;height:76.8px"></div><div class="words"><h3>25 Minutes to Focus</h3><p>Your cat lies down and does nothing at all, to show you how it’s done.</p></div></li>
+    <li><div class="pose"><img src="img/cats/shadow-happy.webp" alt="" style="left:-7.5px;bottom:-4.1px;width:118.7px;height:32.2px"><img src="img/cats/marmalade-happy-tail.webp" alt="" style="left:0.0px;bottom:5.5px;width:49.9px;height:35.0px"><img src="img/cats/marmalade-happy.webp" alt="" style="left:35.0px;bottom:5.5px;width:74.7px;height:158.5px"></div><div class="words"><h3>The Bell Rings</h3><p>Your cat is so proud of you, and hands over some yarn balls.</p></div></li>
+    <li><div class="pose"><img src="img/cats/shadow-rest.webp" alt="" style="left:-5.0px;bottom:-4.1px;width:156.9px;height:32.2px"><img src="img/cats/marmalade-rest.webp" alt="" style="left:0.0px;bottom:5.5px;width:151.0px;height:76.8px"></div><div class="words"><h3>5 Minutes to Rest</h3><p>Your cat has had a long day and needs a nap.</p></div></li>
+  </ol>
+</section>
+
+<section aria-labelledby="yarn">
+  <h2 id="yarn">Your Cat Pays in Yarn Balls</h2>
+  <p class="lead">I’ve never asked where they come from. You can spend them on furniture, clocks, and things for your cat to sleep on. The best pieces aren’t for sale, and you only get them by putting in the hours.</p>
+</section>
+<div class="shelf" tabindex="0" role="group" aria-label="Some of the furniture, and how to get it">
+  <div class="lineup">
+    <div class="shop">
+      <img src="img/armchair.webp" width="554" height="533" loading="lazy" alt="" style="--x:110;--w:277">
+      <img src="img/piano.webp" width="728" height="745" loading="lazy" alt="" style="--x:650;--w:364">
+      <img src="img/cocoa.webp" width="409" height="494" loading="lazy" alt="" style="--x:1290;--w:204.6">
+      <img src="img/cats/shadow-awake.webp" alt="" style="--x:438.5;--w:116.3;--b:26.5">
+      <img src="img/cats/marmalade-awake.webp" alt="" style="--x:442.2;--w:112.0;--b:33.6">
+      <button class="ball" type="button" aria-label="Roll the yarn ball"><img src="img/yarn.webp" width="300" height="300" alt=""></button>
+    </div>
+    <ul class="tags">
+      <li style="--x:48;--w:400"><b>Tufted Wingback Chair</b> 280 yarn balls. Your cat will say it was here first.</li>
+      <li style="--x:632;--w:400"><b>Console Piano</b> Finish 100 rounds and it’s yours. Marmalade can’t play it, but would like to try.</li>
+      <li style="--x:1192;--w:400"><b>Cocoa Cart</b> 260 yarn balls. Sadly, the cocoa stays in the app.</li>
+    </ul>
+  </div>
+</div>
+
+<section class="dark" aria-labelledby="dark">
+  <h2 id="dark">There Are Six More Rooms</h2>
+  <p class="lead">Somebody already lives in each one. I’d turn on the light, but it’s more fun if you meet them yourself.</p>
+  <p class="heard" role="status"></p>
+  <div class="eyes">
+    <button type="button" aria-label="Cat 1 in the dark" data-says="Somebody is purring." style="--n:0;--k:0.8;--d:2"><img src="img/cats/eyes-1.webp" width="180" height="64" alt=""></button>
+    <button type="button" aria-label="Cat 2 in the dark" data-says="Blink. Blink." style="--n:1;--k:1.05;--d:0"><img src="img/cats/eyes-2.webp" width="180" height="64" alt=""></button>
+    <button type="button" aria-label="Cat 3 in the dark" data-says="That one’s shy." style="--n:2;--k:0.72;--d:3"><img src="img/cats/eyes-3.webp" width="180" height="64" alt=""></button>
+    <button type="button" aria-label="Cat 4 in the dark" data-says="A very small meow." style="--n:3;--k:0.95;--d:1"><img src="img/cats/eyes-4.webp" width="180" height="64" alt=""></button>
+    <button type="button" aria-label="Cat 5 in the dark" data-says="Something just fell off a shelf. Nobody did it." style="--n:4;--k:0.8;--d:4"><img src="img/cats/eyes-5.webp" width="180" height="64" alt=""></button>
+    <button type="button" aria-label="Cat 6 in the dark" data-says="They want to know if you brought snacks." style="--n:5;--k:1.1;--d:0"><img src="img/cats/eyes-6.webp" width="180" height="64" alt=""></button>
+  </div>
+</section>
+
+<section class="helper" aria-labelledby="helper">
+  <div>
+    <h2 id="helper">For Days When Starting Is the Hard Part</h2>
+    <p class="lead">Turn on Focus Helper in Settings. It’s free, it’s ADHD-friendly, and your cat takes it very seriously.</p>
+    <ul class="facts">
+      <li>The first round of the day is only 10 minutes. After that they grow to 15, 20, and 25.</li>
+      <li>If you’re on a roll when the bell rings, press “Keep Going” for more minutes and more yarn balls.</li>
+      <li>Your cat checks on you at halfway, and again with 5 minutes left.</li>
+      <li>When you suddenly remember the laundry, write it down and worry about it on your break.</li>
+    </ul>
+  </div>
+  <img class="phone" src="img/focus.webp" width="786" height="1600" loading="lazy" alt="The app during a round in the cottage: the clock shows 8 minutes and 24 seconds left, and Marmalade is lying on a checked rug">
+</section>
+
+<section class="price" aria-labelledby="price">
+  <h2 id="price">What’s Free and What’s Not</h2>
+  <p class="lead">The timer, the cottage, and Marmalade are free. Premium is one payment, not a subscription, and there are no ads.</p>
+  <table>
+    <thead><tr><td></td><th scope="col">Free</th><th scope="col">Premium</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Timer</th><td data-in="Free">Four rounds of 25 minutes, with 5-minute breaks</td><td data-in="Premium">Any round length, break length, and number of rounds</td></tr>
+      <tr><th scope="row">Tasks</th><td data-in="Free">3 at a time</td><td data-in="Premium">As many as you can stand</td></tr>
+      <tr><th scope="row">Stats</th><td data-in="Free">The last 7 days</td><td data-in="Premium">30 days, all-time totals, and time per task</td></tr>
+      <tr><th scope="row">Music</th><td data-in="Free">Each room’s own song</td><td data-in="Premium">Any song in any room</td></tr>
+      <tr><th scope="row">Night</th><td data-in="Free">It’s always daytime</td><td data-in="Premium">When it gets dark out, it gets dark in the room too</td></tr>
+    </tbody>
+  </table>
+  <p class="lead">Some of the other rooms and a few smaller things are sold separately.</p>
+</section>
+
+<div class="end">
+  <picture>
+    <source media="(max-width: 52rem)" srcset="img/window-tall.webp" width="960" height="1216">
+    <img src="img/window.webp" width="4800" height="1216" loading="lazy" alt="Marmalade in a basket of yarn on a braided rug, under a window that looks out on fields in the fall">
+  </picture>
+  <div>
+    <h2>Coming to Google Play</h2>
+    <p>It will be out for Android phones and tablets. Marmalade is waiting in the basket and would like everyone to hurry up.</p>
+  </div>
+</div>
+</main>
+
+<footer>
+  <p>Made by <a href="https://bramble-burrow.github.io/">Bramble Burrow</a>, supervised by Marmalade</p>
+  <a href="help/">Help</a>
+  <a href="privacy/">Privacy Policy</a>
+  <a href="terms/">Terms of Use</a>
+  <a href="mailto:hi.brambleburrow@gmail.com">hi.brambleburrow@gmail.com</a>
+</footer>
+<script type="module" src="house.js"></script>
+</body>
+</html>
