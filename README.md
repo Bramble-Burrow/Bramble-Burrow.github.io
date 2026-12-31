@@ -10,5 +10,8 @@ Public pages for Bramble Burrow's games and apps, served at https://bramble-burr
 - `star-engraver/`: Star Engraver's own site, privacy and terms included (made in `site/` of the game's repo, copied here)
 - `star-engraver/privacy/`: Star Engraver privacy policy (the address given to Google Play)
 - `star-engraver/terms/`: Star Engraver terms of use (for Play's trader details)
+- `cats-quarter/`: Cat's Quarter's own site (made in `site/` of the app's repo, copied here)
+- `cats-quarter/privacy/`: Cat's Quarter privacy policy (the address for Google Play)
+- `cats-quarter/terms/` and `cats-quarter/help/`: Cat's Quarter terms of use and help
 
 On Star Engraver's release day, change "Coming to Google Play." on the home page to the Play link.
